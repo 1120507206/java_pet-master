@@ -1,0 +1,62 @@
+
+server.port: 9100
+server.servlet.context-path: /api
+
+BASE_LOCATION: E:\SoftWare\zc\code\java\java_pet-master
+DB_NAME: java_pet
+
+# 文件上传路径配置
+File:
+  uploadPath: ${BASE_LOCATION}/server/upload
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/${DB_NAME}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 连接池配置
+    druid:
+      initial-size: 1
+      min-idle: 1
+      max-active: 10
+      # 连接测试查询
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: true
+      test-on-return: false
+      # 连接超时时间
+      max-wait: 60000
+      # 是否在连接泄露时输出错误日志
+      remove-abandoned: true
+      remove-abandoned-timeout: 1800
+      log-abandoned: true
+
+
+
+
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.gk.study.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  # 全局配置
+  global-config:
+    db-config:
+      id-type: auto
+      table-underline: true
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.gk.study: DEBUG
+    com.alibaba.druid: DEBUG
+    org.springframework: INFO
+    org.apache.ibatis: DEBUG
